@@ -1,21 +1,17 @@
 #include <iostream>
 using namespace std;
 
-bool isVowel(char c) {
-    c = tolower(c); 
-    return (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u');
-}
-
-int countVowels(string s, int idx) {
-    if (idx == s.size()) return 0;
-
-    int add = isVowel(s[idx]) ? 1 : 0;
-    return add + countVowels(s, idx + 1);
-}
-
 int main() {
-    string s;
-    getline(cin, s); 
+    int count = 0;
+    int n = 5791;
 
-    cout << countVowels(s, 0) << endl;
+    while (n > 0) {
+        int rim = n % 10;  
+        count = count + rim;      
+        n /= 10;         
+    }
+
+
+    cout << count;
+    return 0;
 }
